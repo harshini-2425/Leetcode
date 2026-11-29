@@ -4,12 +4,10 @@ class Solution:
         Do not return anything, modify nums in-place instead.
         """
         n = len(nums)
-        k = 0
-        for i in range(n):
-            if nums[i] != 0:
-                nums[k] = nums[i]
-                k += 1
-        for i in range(k,len(nums)):
-            nums[i] = 0
+        left = 0
+        for right in range(n):
+            if nums[right] != 0:
+                nums[left],nums[right] = nums[right],nums[left]
+                left += 1
         return nums
         
