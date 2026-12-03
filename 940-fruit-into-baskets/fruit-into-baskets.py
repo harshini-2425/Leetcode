@@ -1,18 +1,20 @@
+from collections import defaultdict
+
 class Solution:
     def totalFruit(self, fruits: list[int]) -> int:
-        last = second_last = -1
-        cur = res = last_count = 0
-        for i in fruits:
-            if i == last or i == second_last:
-                cur += 1
-            else:
-                cur = last_count+1
-            if i == last:
-                last_count += 1
-            else:
-                last_count = 1
-                second_last,last = last,i
-            res = max(res,cur)
-        return res
+        start = 0
+        max_len = 0
+        fruit_count = defaultdict(int)
 
-        
+        for end in range(len(fruits)):
+            fruit_count[fruits[end]] += 1
+
+            while len(fruit_count) > 2:
+                fruit_count[fruits[start]] -= 1
+                if fruit_count[fruits[start]] == 0:
+                    del fruit_count[fruits[start]]
+                start += 1
+
+            max_len = max(max_len, end - start + 1)
+
+        return max_len
