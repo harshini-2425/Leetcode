@@ -13,7 +13,5 @@ class Solution {
             res += head-tail+1;
         }
         return res;
-
-
     }
 }
