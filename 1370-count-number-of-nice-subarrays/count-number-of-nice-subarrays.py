@@ -1,14 +1,12 @@
 class Solution:
     def numberOfSubarrays(self, nums: list[int], k: int) -> int:
-        ans = 0
-        t = 0
-        n = len(nums)
-        cnt = [0]*(n+1)
-        cnt[0] = 1
-        for v in nums:
-            t += v&1
-            if t-k >= 0:
-                ans += cnt[t-k]
-            cnt[t] += 1
-        return ans
-
+        def atMost(k):
+            ans = i = 0
+            for j in range(len(nums)):
+                k -= (nums[j]%2)
+                while k<0:
+                    k += nums[i]%2
+                    i += 1
+                ans += j-i+1
+            return ans
+        return atMost(k)-atMost(k-1)
