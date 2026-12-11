@@ -1,9 +1,16 @@
 class Solution:
     def minimumRecolors(self, blocks: str, k: int) -> int:
         n = len(blocks)
-        recolor = w = blocks[:k].count("W")
-        for i in range(n-k):
-            w += (blocks[i+k] == "W")-(blocks[i]=="W")
-            recolor = min(recolor,w)
-        return recolor
+        cw = 0
+        ans = float('inf')
+        for i in range(n):
+            if blocks[i] == "W":
+                cw +=1
+            if i == k-1:
+                ans = cw
+            if i>=k:
+                if blocks[i-k] == "W":
+                    cw -= 1
+                ans = min(ans,cw)
+        return ans
             
