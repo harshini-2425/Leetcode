@@ -1,16 +1,18 @@
 class Solution:
     def maximumSubarraySum(self, nums: list[int], k: int) -> int:
-        seen = set()
-        l = 0
-        cur_sum =0
+        count = defaultdict(int)
+        l=0
         res = 0
+        cur_sum = 0
         for r in range(len(nums)):
             cur_sum += nums[r]
-            while nums[r] in seen or r-l+1 > k:
+            count[nums[r]] += 1
+            if r-l+1 > k:
+                count[nums[l]]-=1
+                if count[nums[l]]==0:
+                    count.pop(nums[l])
                 cur_sum -= nums[l]
-                seen.remove(nums[l])
-                l += 1
-            if r-l+1 == k:
+                l+=1
+            if len(count) == r-l+1 == k:
                 res = max(res,cur_sum)
-            seen.add(nums[r])
         return res
